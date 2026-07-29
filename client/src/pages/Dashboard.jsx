@@ -23,18 +23,7 @@ export default function Dashboard() {
   const { list: list4, status: status4 } = useSelector(state => state.table4);
   const { list: list5, status: status5 } = useSelector(state => state.table5);
 
-  const fetchedRef = React.useRef(false);
 
-  useEffect(() => {
-    if (!fetchedRef.current) {
-      fetchedRef.current = true;
-      if (list1.length === 0) dispatch(fetchTransactions());
-      if (list2.length === 0) dispatch(fetchTable2());
-      if (list3.length === 0) dispatch(fetchTable3());
-      if (list4.length === 0) dispatch(fetchTable4());
-      if (list5.length === 0) dispatch(fetchTable5());
-    }
-  }, [dispatch, list1.length, list2.length, list3.length, list4.length, list5.length]);
 
   const aggregateData = useMemo(() => {
     const calculateTotals = (list, name) => {

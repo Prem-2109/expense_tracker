@@ -54,8 +54,19 @@ const transactionSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
+      .addCase(fetchTransactions.pending, (state) => {
+        state.status = "loading";
+      })
       .addCase(fetchTransactions.fulfilled, (state, action) => {
+        state.status = "succeeded";
         state.list = action.payload;
+      })
+      .addCase(fetchTransactions.rejected, (state) => {
+        state.status = "failed";
+      })
+      .addCase("auth/logout", (state) => {
+        state.list = [];
+        state.status = "idle";
       })
       .addCase(addTransaction.fulfilled, (state, action) => {
         state.list.unshift(action.payload);

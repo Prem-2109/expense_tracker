@@ -27,9 +27,7 @@ export default function TransactionList4() {
   const dragIdx = useRef(null);
   const [dragOverIdx, setDragOverIdx] = useState(null);
   const [isDragging, setIsDragging] = useState(false);
-  useEffect(() => {
-    dispatch(fetchTable4());
-  }, [dispatch]);
+
 
   const handleStartEdit = (tx) => {
     setEditingId(tx._id);

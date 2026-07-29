@@ -31,15 +31,46 @@ app.use(express.json());
 const PORT = process.env.PORT || 5000;
 
 // DB connection — cached for Vercel serverless (avoids reconnecting on every request)
-let isConnected = false;
-async function connectDB() {
-  if (isConnected) return;
-  await mongoose.connect(process.env.MONGO_URI || "mongodb://localhost:27017/expense_tracker");
-  isConnected = true;
-  console.log("MongoDB connected");
+let cached = global.mongoose;
+if (!cached) {
+  cached = global.mongoose = { conn: null, promise: null };
 }
-connectDB().catch(err => {
-  console.error("MongoDB connection error:", err.message);
+
+async function connectDB() {
+  if (cached.conn) return cached.conn;
+
+  if (!cached.promise) {
+    const opts = {
+      bufferCommands: false,
+      maxPoolSize: 10,
+      serverSelectionTimeoutMS: 5000,
+    };
+
+    cached.promise = mongoose.connect(process.env.MONGO_URI || "mongodb://localhost:27017/expense_tracker", opts).then((mongooseInstance) => {
+      console.log("MongoDB connected successfully");
+      return mongooseInstance;
+    });
+  }
+
+  try {
+    cached.conn = await cached.promise;
+  } catch (err) {
+    cached.promise = null;
+    throw err;
+  }
+
+  return cached.conn;
+}
+
+// Middleware to ensure DB is connected before processing any requests
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    console.error("Database connection error in middleware:", err.message);
+    res.status(500).json({ error: "Database connection failed: " + err.message });
+  }
 });
 
 // Routes

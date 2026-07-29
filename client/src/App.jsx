@@ -10,6 +10,7 @@ import QuotationGenerator from "./pages/QuotationGenerator";
 import Dashboard from "./pages/Dashboard";
 import Login from "./pages/Login";
 import ProtectedRoute from "./components/ProtectedRoute";
+import DataLoader from "./components/DataLoader";
 
 function App() {
   const [search, setSearch] = useState("");
@@ -33,8 +34,8 @@ function App() {
         <Route path="/login" element={<Login />} />
 
         {/* <Route path="/" element={ <ProtectedRoute> <ExpenseTracker /> </ProtectedRoute> } /> */}
-        <Route path="/" element={ <ProtectedRoute> <Tracker /> </ProtectedRoute> }/>
-        <Route path="/dashboard" element={ <ProtectedRoute> <Dashboard /> </ProtectedRoute> }/>
+        <Route path="/" element={ <ProtectedRoute> <DataLoader> <Tracker /> </DataLoader> </ProtectedRoute> }/>
+        <Route path="/dashboard" element={ <ProtectedRoute> <DataLoader> <Dashboard /> </DataLoader> </ProtectedRoute> }/>
         <Route path="/quotation-generator" element={ <ProtectedRoute> <QuotationGenerator /> </ProtectedRoute> } />
       </Routes>
     </BrowserRouter>

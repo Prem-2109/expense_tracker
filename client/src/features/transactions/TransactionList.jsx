@@ -29,9 +29,7 @@ export default function TransactionList() {
   const [dragOverIdx, setDragOverIdx] = useState(null);
   const [isDragging, setIsDragging] = useState(false);
 
-  useEffect(() => {
-    dispatch(fetchTransactions());
-  }, [dispatch]);
+
 
   const handleStartEdit = (tx) => {
     setEditingId(tx._id);

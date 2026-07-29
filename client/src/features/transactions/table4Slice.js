@@ -51,8 +51,19 @@ const table4Slice = createSlice({
   },
   extraReducers: (builder) => {
     builder
+      .addCase(fetchTable4.pending, (state) => {
+        state.status = "loading";
+      })
       .addCase(fetchTable4.fulfilled, (state, action) => {
+        state.status = "succeeded";
         state.list = action.payload;
+      })
+      .addCase(fetchTable4.rejected, (state) => {
+        state.status = "failed";
+      })
+      .addCase("auth/logout", (state) => {
+        state.list = [];
+        state.status = "idle";
       })
       .addCase(addTable4.fulfilled, (state, action) => {
         state.list.unshift(action.payload);
