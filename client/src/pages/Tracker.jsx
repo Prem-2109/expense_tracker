@@ -1,5 +1,11 @@
 import React, { useState, useMemo, useEffect, useCallback } from "react";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
+import { clearTransactions } from "../features/transactions/transactionSlice.js";
+import { clearTable2 } from "../features/transactions/table2Slice.js";
+import { clearTable3 } from "../features/transactions/table3Slice.js";
+import { clearTable4 } from "../features/transactions/table4Slice.js";
+import { clearTable5 } from "../features/transactions/table5Slice.js";
+
 import TransactionForm from "../components/TransactionForm.jsx";
 import TransactionList from "../features/transactions/TransactionList.jsx";
 import TransactionForm2 from "../components/TransactionForm2.jsx";
@@ -344,6 +350,7 @@ const RESPONSIVE_CSS = `
 `;
 
 function App() {
+    const dispatch = useDispatch();
     const { list: list1 } = useSelector((state) => state.transactions);
     const { list: list2 } = useSelector((state) => state.table2);
     const { list: list3 } = useSelector((state) => state.table3);
@@ -352,6 +359,18 @@ function App() {
     const [open, setOpen] = useState(false);
     const [importModalOpen, setImportModalOpen] = useState(false);
     const [activeTab, setActiveTab] = useState(1);
+
+    const handleClearAll = () => {
+        if (!window.confirm("Are you sure you want to clear all transactions in this tab? This action cannot be undone.")) {
+            return;
+        }
+        if (activeTab === 1) dispatch(clearTransactions());
+        else if (activeTab === 2) dispatch(clearTable2());
+        else if (activeTab === 3) dispatch(clearTable3());
+        else if (activeTab === 4) dispatch(clearTable4());
+        else if (activeTab === 5) dispatch(clearTable5());
+    };
+
     // const [sidebarOpen, setSidebarOpen] = useState(false);
     // const [searchQuery, setSearchQuery] = useState("");
 
@@ -674,11 +693,20 @@ function App() {
                                         </button>
                                         <button
                                             disabled={!hasData}
+                                            onClick={handleClearAll}
+                                            className={`download-btn ${hasData ? "active" : "disabled"}`}
+                                            style={{ background: hasData ? "linear-gradient(135deg, #ef4444, #dc2626)" : undefined }}
+                                        >
+                                            🗑️ Clear All
+                                        </button>
+                                        <button
+                                            disabled={!hasData}
                                             onClick={() => setOpen(true)}
                                             className={`download-btn ${hasData ? "active" : "disabled"}`}
                                         >
                                             ⬇ Download
                                         </button>
+
                                     </div>
                                 </div>
 

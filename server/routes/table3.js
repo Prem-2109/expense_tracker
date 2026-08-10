@@ -7,7 +7,8 @@ const {
   deleteTransaction,
   reorderTransactions,
   importTransactions,
-  verifyImport
+  verifyImport,
+  clearTransactions
 } = require("../controllers/table3Controller");
 
 router.get("/", getTransactions);
@@ -16,6 +17,8 @@ router.post("/import", importTransactions);
 router.post("/verify-import", verifyImport);
 router.post("/reorder", reorderTransactions);
 router.put("/:id", updateTransaction);
+router.delete("/", clearTransactions);
 router.delete("/:id", deleteTransaction);
+
 
 module.exports = router;

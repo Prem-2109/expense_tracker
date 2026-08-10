@@ -179,3 +179,15 @@ exports.importTransactions = async (req, res) => {
   }
 };
 
+exports.clearTransactions = async (req, res) => {
+  try {
+    await Table2.deleteMany({});
+    const Counter = mongoose.models.Counter || mongoose.model("Counter");
+    await Counter.findByIdAndUpdate("table2_sno", { seq: 0 }, { upsert: true, new: true });
+    res.json({ message: "All transactions cleared successfully" });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
+

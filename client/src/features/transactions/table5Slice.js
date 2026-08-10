@@ -18,6 +18,12 @@ export const deleteTable5 = createAsyncThunk("table5/delete", async (id) => {
   return id;
 });
 
+export const clearTable5 = createAsyncThunk("table5/clear", async () => {
+  await axios.delete(`${API_URL}/table5`);
+  return [];
+});
+
+
 export const updateTable5 = createAsyncThunk("table5/update", async ({ id, data }) => {
   const res = await axios.put(`${API_URL}/table5/${id}`, data);
   return res.data;
@@ -74,6 +80,10 @@ const table5Slice = createSlice({
       .addCase(deleteTable5.fulfilled, (state, action) => {
         state.list = state.list.filter(t => t._id !== action.payload);
       })
+      .addCase(clearTable5.fulfilled, (state) => {
+        state.list = [];
+      })
+
       .addCase(updateTable5.fulfilled, (state, action) => {
         const index = state.list.findIndex(t => t._id === action.payload._id);
         if (index !== -1) {

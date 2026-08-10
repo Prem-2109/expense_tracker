@@ -18,6 +18,12 @@ export const deleteTransaction = createAsyncThunk("transactions/delete", async (
   return id;
 });
 
+export const clearTransactions = createAsyncThunk("transactions/clear", async () => {
+  await axios.delete(`${API_URL}/transactions`);
+  return [];
+});
+
+
 export const updateTransaction = createAsyncThunk("transactions/update", async ({ id, data }) => {
   const res = await axios.put(`${API_URL}/transactions/${id}`, data);
   return res.data;
@@ -77,6 +83,10 @@ const transactionSlice = createSlice({
       .addCase(deleteTransaction.fulfilled, (state, action) => {
         state.list = state.list.filter(t => t._id !== action.payload);
       })
+      .addCase(clearTransactions.fulfilled, (state) => {
+        state.list = [];
+      })
+
       .addCase(updateTransaction.fulfilled, (state, action) => {
         const index = state.list.findIndex(t => t._id === action.payload._id);
         if (index !== -1) {
