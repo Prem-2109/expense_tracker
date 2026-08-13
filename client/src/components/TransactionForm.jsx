@@ -8,6 +8,7 @@ export default function TransactionForm() {
     income: "",
     outgoing: "",
   });
+  const [isLoading, setIsLoading] = useState(false);
 
   const dispatch = useDispatch();
 
@@ -25,6 +26,8 @@ export default function TransactionForm() {
       })
     );
     setForm({ description: "", income: "", outgoing: "" });
+    setIsLoading(true);
+    setTimeout(() => setIsLoading(false), 2000);
   };
 
   const labelStyle = {
@@ -38,6 +41,34 @@ export default function TransactionForm() {
   };
 
   return (
+    <>
+    <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+    <div style={{ position: 'relative' }}>
+    {isLoading && (
+      <div style={{
+        position: 'absolute',
+        inset: 0,
+        background: 'rgba(10, 15, 29, 0.85)',
+        backdropFilter: 'blur(4px)',
+        borderRadius: '16px',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        zIndex: 10,
+        gap: '12px',
+      }}>
+        <div style={{
+          width: '36px',
+          height: '36px',
+          border: '3px solid rgba(99,102,241,0.2)',
+          borderTopColor: '#6366f1',
+          borderRadius: '50%',
+          animation: 'spin 0.8s linear infinite',
+        }} />
+        <p style={{ color: '#a5b4fc', fontSize: '0.85rem', fontWeight: 600, margin: 0 }}>Adding transaction...</p>
+      </div>
+    )}
     <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
       
       {/* Description */}
@@ -141,5 +172,7 @@ export default function TransactionForm() {
       </div>
 
     </form>
+    </div>
+    </>
   );
 }

@@ -194,6 +194,38 @@ const RESPONSIVE_CSS = `
   margin-top: 15px;
 }
 
+/* Fixed Add Transaction panel */
+.trk-main-grid .panel-form {
+  position: sticky;
+  top: 80px;
+  z-index: 30;
+  align-self: start;
+}
+
+/* Scrollable transaction table area */
+.trk-list-scroll {
+  max-height: calc(100vh - 220px);
+  overflow-y: auto;
+  overflow-x: auto;
+  border-radius: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: #1e293b transparent;
+}
+.trk-list-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.trk-list-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.trk-list-scroll::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 3px;
+}
+.trk-list-scroll::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
 /* Attractive polish for the panel cards that come from index.css —
    scoped so it only affects panels rendered inside this page. */
 .trk-content .panel {
@@ -268,6 +300,9 @@ const RESPONSIVE_CSS = `
   }
   .trk-main-grid {
     grid-template-columns: 1fr;
+  }
+  .trk-main-grid .panel-form {
+    position: static;
   }
   .trk-content {
     padding: 20px;
@@ -710,7 +745,9 @@ function App() {
                                     </div>
                                 </div>
 
-                                {renderList()}
+                                <div className="trk-list-scroll">
+                                    {renderList()}
+                                </div>
                             </section>
 
                         </div>
