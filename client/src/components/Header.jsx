@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import LogoImg from "../assets/images/srimaruthi_logo.png";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../features/auth/authSlice";
@@ -20,12 +21,14 @@ export default function Header() {
     <header className="app-header">
       <div className="header-inner">
         {/* Logo */}
-        <div className="header-logo">
-          <div className="logo-icon logo-icon-spin">₹</div>
+        <div className="header-logo ">
+           <img src={LogoImg} alt="Sri Maruthi Constructions Logo" className="logo-img w-full max-w-[100px]" />
+          {/* <div className="logo-icon logo-icon-spin">₹</div> */}
 
           <div className="brand-text">
-            <h1 className="header-title">Sri Maruthi Construction</h1>
-            <p className="header-subtitle">Smart Expense Tracker</p>
+           
+              {/* <h1 className="header-title">Sri Maruthi Construction</h1>
+              <p className="header-subtitle">Smart Expense Tracker</p> */}
           </div>
         </div>
 
